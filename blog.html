@@ -2,178 +2,124 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Joyeux Anniversaire - Par ADJIMOU</title>
+<title>Joyeux Anniversaire IA - Par ADJIMOU</title>
 <style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    background: linear-gradient(45deg, #ff0066, #ffcc00, #00ccff, #9900ff);
-    background-size: 400% 400%;
-    animation: bouge 10s infinite;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 20px;
-  }
-  @keyframes bouge {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  h1 {
-    font-size: 45px;
-    color: white;
-    text-shadow: 3px 3px 10px black;
-    margin: 10px;
-  }
-  h2 { color: yellow; text-shadow: 2px 2px 5px black; font-size: 32px; }
-  p {
-    color: white;
-    background: rgba(0,0,0,0.4);
-    padding: 15px 25px;
-    border-radius: 20px;
-    font-size: 18px;
-    max-width: 500px;
-  }
-  #photoZone {
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    border: 6px solid gold;
-    background: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    font-size: 80px;
-    box-shadow: 0 0 30px gold;
-    margin: 20px 0;
-  }
-  #photoZone img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .btn {
-    padding: 15px 30px;
-    font-size: 20px;
-    border: none;
-    border-radius: 20px;
-    background: white;
-    cursor: pointer;
-    font-weight: bold;
-    margin: 10px;
-  }
-  .btn:hover { background: yellow; }
-  input[type="file"] { display: none; }
-  .signature {
-    margin-top: 20px;
-    background: black;
-    color: gold;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-weight: bold;
-    box-shadow: 0 0 15px gold;
-  }
-  .createur {
-    background: white;
-    padding: 8px 15px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 14px;
-  }
+  body { margin:0; font-family: Arial; text-align:center; background:#111; color:white; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; }
+  .page { display:none; width:100%; max-width:500px; }
+  .page.active { display:block; }
+  h1 { font-size:38px; color:gold; text-shadow:0 0 15px gold; }
+  h2 { color:#ffcc00; }
+  p { background:rgba(255,255,255,0.1); padding:15px; border-radius:15px; }
+  .btn { padding:15px 30px; font-size:20px; border:none; border-radius:20px; background:gold; color:black; font-weight:bold; cursor:pointer; margin:10px; }
+  .btn:hover { background:yellow; }
+  input[type="file"]{ display:none; }
+  #previewPetit { width:150px; height:150px; object-fit:cover; border-radius:50%; border:4px solid gold; margin:15px auto; display:none; }
+  /* PAGE RESULTAT */
+  #photoResultat { width:100%; max-width:420px; border-radius:25px; border:6px solid gold; box-shadow:0 0 40px gold; filter: contrast(1.15) saturate(1.4) brightness(1.05); }
+  .cadre-ia { position:relative; }
+  .texte-sur-photo { position:absolute; bottom:15px; left:0; right:0; background:rgba(0,0,0,0.6); padding:10px; font-size:22px; font-weight:bold; color:gold; }
+  .loader { width:80px; height:80px; border:8px solid #333; border-top:8px solid gold; border-radius:50%; animation:tourne 1s linear infinite; margin:30px auto; }
+  @keyframes tourne { to { transform:rotate(360deg); } }
+  .signature { margin-top:20px; background:black; color:gold; padding:10px 18px; border-radius:20px; font-weight:bold; border:1px solid gold; }
 </style>
 </head>
 <body>
 
-<div class="createur">✨ Créé par ADJIMOU ✨</div>
+<!-- PAGE 1 : ENVOYER PHOTO -->
+<div id="page1" class="page active">
+  <div>✨ Créé par ADJIMOU ✨</div>
+  <h1>🎉 JOYEUX ANNIVERSAIRE 🎉</h1>
+  <h2>Transforme ta photo avec l'IA</h2>
+  <p>Envoie ta photo, notre IA va la régénérer en version Anniversaire Premium ! 👑</p>
+  <img id="previewPetit">
+  <br>
+  <label for="photoInput" class="btn">📸 Choisir ma photo</label>
+  <input type="file" id="photoInput" accept="image/*">
+  <br>
+  <button class="btn" onclick="lancerIA()">✨ Générer avec IA ✨</button>
+  <div class="signature">👑 Par ADJIMOU Abdou Waaliyou</div>
+</div>
 
-<h1>🎉 JOYEUX ANNIVERSAIRE 🎉</h1>
-<h2 id="nom">À TOI ❤️</h2>
+<!-- PAGE 2 : CHARGEMENT -->
+<div id="page2" class="page">
+  <h1>🤖 IA en train de travailler...</h1>
+  <div class="loader"></div>
+  <p id="texteChargement">Analyse de ton visage...</p>
+  <p>Ne ferme pas la page, ta photo est en train d'être régénérée !</p>
+</div>
 
-<div id="photoZone">📷</div>
-
-<p id="message">Envoie ta photo pour voir la magie ! 👇</p>
-
-<label for="photoInput" class="btn">📸 Envoyer ma photo</label>
-<input type="file" id="photoInput" accept="image/*">
-
-<br>
-<button class="btn" onclick="changerNom()">✍️ Écrire mon prénom</button>
-<button class="btn" onclick="telecharger()">⬇️ Télécharger la carte</button>
-
-<div class="signature">👑 Créé avec ❤️ par ADJIMOU Abdou Waaliyou</div>
+<!-- PAGE 3 : RESULTAT EN GROS -->
+<div id="page3" class="page">
+  <h1>🎉 TA PHOTO IA EST PRÊTE ! 🎉</h1>
+  <h2 id="nomResultat">Joyeux Anniversaire ❤️</h2>
+  <div class="cadre-ia">
+    <img id="photoResultat">
+    <div class="texte-sur-photo">🎂 JOYEUX ANNIVERSAIRE 🎂<br>Par ADJIMOU 👑</div>
+  </div>
+  <p>Voilà ta photo régénérée par l'IA en version Anniversaire Premium !<br>Brillante, propre, comme une star ! ⭐</p>
+  <button class="btn" onclick="retour()">🔄 Refaire une autre photo</button>
+  <button class="btn" onclick="alert('Fais une capture d’écran pour garder ta photo ! 📸')">⬇️ Télécharger</button>
+  <div class="signature">👑 Créé avec ❤️ par ADJIMOU Abdou Waaliyou</div>
+</div>
 
 <script>
-  let photoInput = document.getElementById("photoInput");
-  let photoZone = document.getElementById("photoZone");
-  let message = document.getElementById("message");
-
-  photoInput.addEventListener("change", function() {
-    let fichier = photoInput.files[0];
-    if (fichier) {
-      let lecteur = new FileReader();
-      lecteur.onload = function(e) {
-        photoZone.innerHTML = '<img src="' + e.target.result + '">';
-        message.innerHTML = "Waaah ! Regarde comme tu es beau / belle ! 😍<br>Joyeux Anniversaire ! Que tous tes rêves se réalisent ! 🎂🎁🥳";
-        lancerConfettis();
+  let photoBase64 = "";
+  let input = document.getElementById("photoInput");
+  input.addEventListener("change", function(){
+    let f = input.files[0];
+    if(f){
+      let r = new FileReader();
+      r.onload = function(e){
+        photoBase64 = e.target.result;
+        let p = document.getElementById("previewPetit");
+        p.src = photoBase64;
+        p.style.display = "block";
       };
-      lecteur.readAsDataURL(fichier);
+      r.readAsDataURL(f);
     }
   });
 
-  function changerNom() {
-    let prenom = prompt("C'est l'anniversaire de qui ?");
-    if (prenom) {
-      document.getElementById("nom").innerText = "À " + prenom + " ❤️";
+  function lancerIA(){
+    if(!photoBase64){ alert("D'abord, choisis ta photo ! 📸"); return; }
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    let textes = ["Analyse de ton visage...", "Amélioration de la qualité...", "Ajout de la lumière dorée...", "Ajout du cadre Anniversaire...", "Presque fini..."];
+    let i = 0;
+    let interval = setInterval(()=>{
+      document.getElementById("texteChargement").innerText = textes[i];
+      i++;
+      if(i >= textes.length){
+        clearInterval(interval);
+        afficherResultat();
+      }
+    }, 800);
+  }
+
+  function afficherResultat(){
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page3").classList.add("active");
+    document.getElementById("photoResultat").src = photoBase64;
+    // Petite demande de prénom après génération
+    let prenom = prompt("C'est l'anniversaire de qui ? Écris le prénom :");
+    if(prenom){
+      document.getElementById("nomResultat").innerText = "Joyeux Anniversaire " + prenom + " ❤️";
     }
-  }
-
-  function telecharger() {
-    alert("Fais une capture d'écran pour garder ta carte ! 📸\nDe la part de ADJIMOU 👑");
-  }
-
-  function lancerConfettis() {
-    for (let i = 0; i < 30; i++) {
-      setTimeout(() => {
-        let c = document.createElement("div");
-        c.innerText = ["🎉","🎂","🎈","⭐","❤️","🎁"][Math.floor(Math.random()*6)];
-        c.style.position = "fixed";
-        c.style.left = Math.random()*100 + "vw";
-        c.style.top = "-20px";
-        c.style.fontSize = "30px";
+    // Confettis
+    for(let k=0;k<40;k++){
+      setTimeout(()=>{
+        let c=document.createElement("div");
+        c.innerText=["🎉","🎂","⭐","❤️","🎁"][Math.floor(Math.random()*5)];
+        c.style.position="fixed"; c.style.left=Math.random()*100+"vw"; c.style.top="-20px"; c.style.fontSize="30px";
         document.body.appendChild(c);
-        let y = -20;
-        let tombe = setInterval(() => {
-          y += 4;
-          c.style.top = y + "px";
-          if (y > window.innerHeight) { clearInterval(tombe); c.remove(); }
-        }, 20);
-      }, i * 100);
+        let y=-20; let t=setInterval(()=>{ y+=4; c.style.top=y+"px"; if(y>window.innerHeight){clearInterval(t); c.remove();} },20);
+      }, k*80);
     }
   }
 
-  // Confettis au début aussi
-  setInterval(() => {
-    let c = document.createElement("div");
-    c.innerText = "🎉";
-    c.style.position = "fixed";
-    c.style.left = Math.random()*100 + "vw";
-    c.style.top = "-20px";
-    c.style.fontSize = "25px";
-    c.style.opacity = "0.7";
-    document.body.appendChild(c);
-    let y = -20;
-    let tombe = setInterval(() => {
-      y += 2;
-      c.style.top = y + "px";
-      if (y > window.innerHeight) { clearInterval(tombe); c.remove(); }
-    }, 20);
-  }, 800);
+  function retour(){
+    document.getElementById("page3").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+  }
 </script>
-
 </body>
 </html>
