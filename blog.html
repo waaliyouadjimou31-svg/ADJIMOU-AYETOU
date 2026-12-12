@@ -6,7 +6,7 @@
 <style>
   body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,7 +16,7 @@
     animation: bouge 10s infinite;
     font-family: Arial, sans-serif;
     text-align: center;
-    overflow: hidden;
+    padding: 20px;
   }
   @keyframes bouge {
     0% { background-position: 0% 50%; }
@@ -24,30 +24,40 @@
     100% { background-position: 0% 50%; }
   }
   h1 {
-    font-size: 60px;
+    font-size: 45px;
     color: white;
     text-shadow: 3px 3px 10px black;
-    animation: saute 1s infinite alternate;
+    margin: 10px;
   }
-  @keyframes saute {
-    from { transform: scale(1); }
-    to { transform: scale(1.1); }
-  }
-  h2 {
-    font-size: 40px;
-    color: yellow;
-    text-shadow: 2px 2px 5px black;
-  }
+  h2 { color: yellow; text-shadow: 2px 2px 5px black; font-size: 32px; }
   p {
-    font-size: 22px;
     color: white;
     background: rgba(0,0,0,0.4);
     padding: 15px 25px;
     border-radius: 20px;
-    max-width: 90%;
+    font-size: 18px;
+    max-width: 500px;
   }
-  button {
-    margin-top: 20px;
+  #photoZone {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 6px solid gold;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-size: 80px;
+    box-shadow: 0 0 30px gold;
+    margin: 20px 0;
+  }
+  #photoZone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .btn {
     padding: 15px 30px;
     font-size: 20px;
     border: none;
@@ -55,30 +65,25 @@
     background: white;
     cursor: pointer;
     font-weight: bold;
+    margin: 10px;
   }
-  button:hover { background: yellow; }
+  .btn:hover { background: yellow; }
+  input[type="file"] { display: none; }
   .signature {
-    position: fixed;
-    bottom: 15px;
-    right: 15px;
+    margin-top: 20px;
     background: black;
     color: gold;
     padding: 10px 18px;
     border-radius: 20px;
-    font-size: 16px;
     font-weight: bold;
     box-shadow: 0 0 15px gold;
   }
   .createur {
-    position: fixed;
-    top: 15px;
-    left: 15px;
     background: white;
-    color: black;
     padding: 8px 15px;
     border-radius: 20px;
-    font-size: 14px;
     font-weight: bold;
+    font-size: 14px;
   }
 </style>
 </head>
@@ -88,39 +93,86 @@
 
 <h1>🎉 JOYEUX ANNIVERSAIRE 🎉</h1>
 <h2 id="nom">À TOI ❤️</h2>
-<p>Je te souhaite beaucoup de bonheur, de santé, de réussite et que tous tes rêves se réalisent ! 🥳🎂🎁</p>
 
-<button onclick="changerNom()">Clique ici 🎈</button>
+<div id="photoZone">📷</div>
+
+<p id="message">Envoie ta photo pour voir la magie ! 👇</p>
+
+<label for="photoInput" class="btn">📸 Envoyer ma photo</label>
+<input type="file" id="photoInput" accept="image/*">
+
+<br>
+<button class="btn" onclick="changerNom()">✍️ Écrire mon prénom</button>
+<button class="btn" onclick="telecharger()">⬇️ Télécharger la carte</button>
 
 <div class="signature">👑 Créé avec ❤️ par ADJIMOU Abdou Waaliyou</div>
 
 <script>
+  let photoInput = document.getElementById("photoInput");
+  let photoZone = document.getElementById("photoZone");
+  let message = document.getElementById("message");
+
+  photoInput.addEventListener("change", function() {
+    let fichier = photoInput.files[0];
+    if (fichier) {
+      let lecteur = new FileReader();
+      lecteur.onload = function(e) {
+        photoZone.innerHTML = '<img src="' + e.target.result + '">';
+        message.innerHTML = "Waaah ! Regarde comme tu es beau / belle ! 😍<br>Joyeux Anniversaire ! Que tous tes rêves se réalisent ! 🎂🎁🥳";
+        lancerConfettis();
+      };
+      lecteur.readAsDataURL(fichier);
+    }
+  });
+
   function changerNom() {
-    let prenom = prompt("C'est l'anniversaire de qui ? Écris son prénom :");
+    let prenom = prompt("C'est l'anniversaire de qui ?");
     if (prenom) {
       document.getElementById("nom").innerText = "À " + prenom + " ❤️";
-      alert("Joyeux Anniversaire " + prenom + " !!! 🎂🎉\n\nDe la part de ADJIMOU Abdou Waaliyou 👑");
     }
   }
 
+  function telecharger() {
+    alert("Fais une capture d'écran pour garder ta carte ! 📸\nDe la part de ADJIMOU 👑");
+  }
+
+  function lancerConfettis() {
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        let c = document.createElement("div");
+        c.innerText = ["🎉","🎂","🎈","⭐","❤️","🎁"][Math.floor(Math.random()*6)];
+        c.style.position = "fixed";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.top = "-20px";
+        c.style.fontSize = "30px";
+        document.body.appendChild(c);
+        let y = -20;
+        let tombe = setInterval(() => {
+          y += 4;
+          c.style.top = y + "px";
+          if (y > window.innerHeight) { clearInterval(tombe); c.remove(); }
+        }, 20);
+      }, i * 100);
+    }
+  }
+
+  // Confettis au début aussi
   setInterval(() => {
     let c = document.createElement("div");
-    c.innerText = ["🎉","🎂","🎈","⭐","❤️","🎁"][Math.floor(Math.random()*6)];
+    c.innerText = "🎉";
     c.style.position = "fixed";
     c.style.left = Math.random()*100 + "vw";
     c.style.top = "-20px";
-    c.style.fontSize = "30px";
+    c.style.fontSize = "25px";
+    c.style.opacity = "0.7";
     document.body.appendChild(c);
     let y = -20;
     let tombe = setInterval(() => {
-      y += 3;
+      y += 2;
       c.style.top = y + "px";
-      if (y > window.innerHeight) {
-        clearInterval(tombe);
-        c.remove();
-      }
+      if (y > window.innerHeight) { clearInterval(tombe); c.remove(); }
     }, 20);
-  }, 300);
+  }, 800);
 </script>
 
 </body>
