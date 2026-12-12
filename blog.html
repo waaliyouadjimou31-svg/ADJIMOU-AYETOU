@@ -1,70 +1,127 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Mon Blog - IT 130</title>
+<meta charset="UTF-8">
+<title>Joyeux Anniversaire - Par ADJIMOU</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(45deg, #ff0066, #ffcc00, #00ccff, #9900ff);
+    background-size: 400% 400%;
+    animation: bouge 10s infinite;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+  }
+  @keyframes bouge {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  h1 {
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 10px black;
+    animation: saute 1s infinite alternate;
+  }
+  @keyframes saute {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+  h2 {
+    font-size: 40px;
+    color: yellow;
+    text-shadow: 2px 2px 5px black;
+  }
+  p {
+    font-size: 22px;
+    color: white;
+    background: rgba(0,0,0,0.4);
+    padding: 15px 25px;
+    border-radius: 20px;
+    max-width: 90%;
+  }
+  button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  button:hover { background: yellow; }
+  .signature {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: black;
+    color: gold;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 0 15px gold;
+  }
+  .createur {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: white;
+    color: black;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Mon Blog Personnel</h1>
-        <p>Bienvenue sur mon blog créé dans le cadre du cours IT 130.</p>
-    </header>
 
-    <nav>
-        <ul>
-            <li><a href="#accueil">Accueil</a></li>
-            <li><a href="#articles">Articles</a></li>
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<div class="createur">✨ Créé par ADJIMOU ✨</div>
 
-    <main>
-        <article>
-            <h2>Mon Premier Article</h2>
-            <p>Publié le 19 novembre 2026</p>
-            <p>Voici le contenu de mon premier article. J'apprends le HTML sémantique.</p>
-        </article>
+<h1>🎉 JOYEUX ANNIVERSAIRE 🎉</h1>
+<h2 id="nom">À TOI ❤️</h2>
+<p>Je te souhaite beaucoup de bonheur, de santé, de réussite et que tous tes rêves se réalisent ! 🥳🎂🎁</p>
 
-        <article>
-            <h2>Mon Deuxième Article</h2>
-            <p>Publié le 19 novembre 2026</p>
-            <p>J'apprends à structurer une page avec header, nav, main, article et footer.</p>
-        </article>
+<button onclick="changerNom()">Clique ici 🎈</button>
 
-        <article>
-            <h2>Mon Troisième Article</h2>
-            <p>Publié le 19 novembre 2026</p>
-            <p>Je continue à progresser. Mon objectif est de devenir expert en cybersecurité.</p>
-        </article>
+<div class="signature">👑 Créé avec ❤️ par ADJIMOU Abdou Waaliyou</div>
 
-        <section id="apropos">
-            <h2>À propos de moi</h2>
-            <p>Je suis étudiant en <strong>cybersecurité</strong> à IPNET Institute of Technology.</p>
-        </section>
+<script>
+  function changerNom() {
+    let prenom = prompt("C'est l'anniversaire de qui ? Écris son prénom :");
+    if (prenom) {
+      document.getElementById("nom").innerText = "À " + prenom + " ❤️";
+      alert("Joyeux Anniversaire " + prenom + " !!! 🎂🎉\n\nDe la part de ADJIMOU Abdou Waaliyou 👑");
+    }
+  }
 
-        <figure>
-            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600" alt="Image montrant du code sur un écran d'ordinateur">
-            <figcaption>Figure 1 : Une image de démonstration.</figcaption>
-        </figure>
+  setInterval(() => {
+    let c = document.createElement("div");
+    c.innerText = ["🎉","🎂","🎈","⭐","❤️","🎁"][Math.floor(Math.random()*6)];
+    c.style.position = "fixed";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.top = "-20px";
+    c.style.fontSize = "30px";
+    document.body.appendChild(c);
+    let y = -20;
+    let tombe = setInterval(() => {
+      y += 3;
+      c.style.top = y + "px";
+      if (y > window.innerHeight) {
+        clearInterval(tombe);
+        c.remove();
+      }
+    }, 20);
+  }, 300);
+</script>
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <p><a href="contact.html">Aller à la page Contact</a></p>
-        </section>
-    </main>
-
-    <aside>
-        <h3>Liens Utiles</h3>
-        <ul>
-            <li><a href="https://developer.mozilla.org/fr/" target="_blank">MDN Web Docs</a></li>
-            <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></li>
-            <li><a href="https://github.com/" target="_blank">GitHub</a></li>
-        </ul>
-    </aside>
-
-    <footer>
-        <p>© 2026 Mon Blog - Créé par ADJIMOU Abdou Waaliyou </p>
-    </footer>
 </body>
 </html>
